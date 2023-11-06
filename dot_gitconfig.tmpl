@@ -15,9 +15,35 @@
 [gpg]
 	program = C:\\Program Files (x86)\\GnuPG\\bin\\gpg.exe
 {{ end }}
+{{ if eq .chezmoi.os "linux" }}
+{{   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+[gpg]
+	program = /usr/bin/gpg
+[credential]
+	helper = /usr/local/bin/git-credential-manager
+	credentialStore = gpg
+{{   end }}
+{{ end }}
 [core]
 {{ if eq .chezmoi.os "windows" }}
 	eol = lf
     autocrlf = false
     symlinks = true
 {{ end }}
+[alias]
+	a = add
+	aa = add -A
+	c = commit -S --date=now
+	ca = commit --amend --date=now -S
+	lg = log --graph --oneline --decorate
+	subs = submodule update --recursive --init
+	p = push
+[pull]
+	rebase = true
+[push]
+	default = current
+    autoSetupRemote = true
+[init]
+    defaultBranch = master
+[fetch]
+    prune = true

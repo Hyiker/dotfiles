@@ -1,0 +1,23 @@
+[credential "https://e.coding.net"]
+	provider = generic
+[user]
+	email = hyikerhu0212@gmail.com
+	name = Carbene Hu
+	signingkey = C92A80C86026D62A10D89CD54A5B6D8B35FFFDAD
+[credential "https://git.byr.moe"]
+	provider = generic
+[credential "https://git.byr.ink"]
+	provider = generic
+[commit]
+    verbose = true
+	gpgsign = true
+{{ if eq .chezmoi.os "windows" }}
+[gpg]
+	program = C:\\Program Files (x86)\\GnuPG\\bin\\gpg.exe
+{{ end }}
+[core]
+{{ if eq .chezmoi.os "windows" }}
+	eol = lf
+    autocrlf = false
+    symlinks = true
+{{ end }}

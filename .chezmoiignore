@@ -1,0 +1,7 @@
+{{- if .is.windows }}
+.zshrc
+!Documents
+!AppData
+{{- end}}
+AppData/
+Documents/

@@ -3,7 +3,7 @@
 [user]
 	email = {{ .git.email }}
 	name = {{ .git.name }}
-	signingkey = C92A80C86026D62A10D89CD54A5B6D8B35FFFDAD
+	signingkey = {{ .gpg.main }}
 [credential "https://git.byr.moe"]
 	provider = generic
 [credential "https://git.byr.ink"]
@@ -43,6 +43,7 @@
 	lg = log --graph --oneline --decorate
 	subs = submodule update --recursive --init
 	ps = push
+  aac = !git add -A && git commit
 [pull]
 	rebase = true
 [push]

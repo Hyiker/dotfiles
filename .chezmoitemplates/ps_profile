@@ -1,0 +1,41 @@
+{{- $is_core := eq .ps "core" -}}
+
+{{- if $is_core }}
+oh-my-posh init pwsh --config "{{ .homeDir }}\lambdageneration.omp.json" | Invoke-Expression
+Import-Module posh-git
+
+{{- end }}
+
+Set-PSReadLineOption -PredictionSource History
+Set-PSReadlineKeyHandler -Key Tab -Function Complete
+Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+
+# $env:HTTP_PROXY="http://127.0.0.1:7890";
+# $env:HTTPS_PROXY="http://127.0.0.1:7890";
+# $env:ALL_PROXY="http://127.0.0.1:7890";
+# $env:http_proxy="http://127.0.0.1:7890";
+# $env:https_proxy="http://127.0.0.1:7890";
+# $env:all_proxy="http://127.0.0.1:7890";
+
+# Aliases
+Set-Alias -Name p -Value "python3";
+Set-Alias -Name g -Value "git";
+Set-Alias -Name ff -Value "ffmpeg";
+Set-Alias -Name youtube-dl -Value "yt-dlp";
+function touch ($file) { Write-Output "" >> "$file" }
+function la { Get-ChildItem -Force $args }
+function ll { Get-ChildItem $args }
+function rm-rf { Remove-Item -Recurse -Force $args }
+function czm { chezmoi $args }
+function czm-pull { chezmoi git pull -- --autostash --rebase && chezmoi diff }
+function which {
+    $c = Get-Command $args
+    if ($c.CommandType -eq "Application") {
+        $c.Source
+    } elseif ($c.CommandType -eq "Function") {
+        $c.ScriptBlock
+    } else {
+        $c
+    }
+}

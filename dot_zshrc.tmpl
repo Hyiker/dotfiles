@@ -1,4 +1,4 @@
-{{- if .is.laptop }}
+{{- if not .is.server }}
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
@@ -6,7 +6,7 @@ fi
 
 export ZSH="{{- .chezmoi.homeDir }}/.oh-my-zsh"
 
-{{- if .is.laptop }}
+{{- if not .is.server }}
 ZSH_THEME="powerlevel10k/powerlevel10k"
 {{ else }}
 ZSH_THEME="lukerandall"
@@ -15,13 +15,20 @@ ZSH_THEME="lukerandall"
 zstyle ':omz:update' mode reminder
 zstyle ':omz:update' frequency 7
 
-{{- if .is.laptop }}
+
+# Don't save failed commands
+zshaddhistory() { whence ${${(z)1}[1]} >| /dev/null || return 1 }
+setopt hist_ignore_dups
+setopt hist_expire_dups_first
+
 plugins=(
   zsh-autosuggestions
   git
+  zsh-syntax-highlighting
+{{- if .is.laptop }}
   conda-zsh-completion
-)
 {{- end }}
+)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -33,8 +40,10 @@ autoload -U compinit && compinit
 export EDITOR='vim'
 export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
-{{- if .is.laptop }}
+{{- if not .is.server }}
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+{{ end }}
+{{- if .is.laptop }}
 export https_proxy=http://127.0.0.1:1082 http_proxy=http://127.0.0.1:1082 all_proxy=http://127.0.0.1:1082
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -62,3 +71,5 @@ alias czm='chezmoi'
 alias server='python3 -m http.server'
 alias cpr='rsync -avh --no-perms --progress'
 alias mvr='rsync -avh --no-perms --progress --remove-source-files'
+alias czm-pull='chezmoi git pull -- --autostash --rebase && chezmoi diff'
+alias g='git'

@@ -1,0 +1,19 @@
+{{- $is_windows := eq .chezmoi.os "windows" }}
+{{- $is_desktop := eq .chezmoi.hostname "carbenespc" }}
+{{- $is_macos := eq .chezmoi.os "darwin" }}
+{{- $is_linux := eq .chezmoi.os "linux" }}
+{{- $is_wsl := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+{{- $is_laptop := or (eq "SidicedeMacBook-Pro" .chezmoi.hostname) $is_macos }}
+{{- $is_server := and (not $is_desktop) (not $is_macos) (not $is_laptop) }}
+[data.is]
+    desktop = {{ $is_desktop }}
+    windows = {{ $is_windows }}
+    macos = {{ $is_macos }}
+    linux = {{ $is_linux }}
+    wsl = {{ $is_wsl }}
+    laptop = {{ $is_laptop }}
+    server = {{ $is_server }}
+    root = {{ eq .chezmoi.username "root" }}
+[data.git]
+    name = "Carbene Hu"
+    email = "hyikerhu0212@gmail.com"

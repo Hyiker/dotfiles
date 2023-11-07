@@ -1,8 +1,8 @@
 [credential "https://e.coding.net"]
 	provider = generic
 [user]
-	email = hyikerhu0212@gmail.com
-	name = Carbene Hu
+	email = {{ .git.email }}
+	name = {{ .git.name }}
 	signingkey = C92A80C86026D62A10D89CD54A5B6D8B35FFFDAD
 [credential "https://git.byr.moe"]
 	provider = generic
@@ -11,25 +11,30 @@
 [commit]
     verbose = true
 	gpgsign = true
-{{ if eq .chezmoi.os "windows" }}
+{{- if .is.windows }}
 [gpg]
 	program = C:\\Program Files (x86)\\GnuPG\\bin\\gpg.exe
-{{ end }}
-{{ if eq .chezmoi.os "linux" }}
-{{   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+{{- end }}
+{{- if .is.wsl }}
 [gpg]
 	program = /usr/bin/gpg
 [credential]
 	helper = /usr/local/bin/git-credential-manager
 	credentialStore = gpg
-{{   end }}
-{{ end }}
+{{- end }}
+{{- if .is.macos }}
+[credential]
+	helper = osxkeychain
+{{- end }}
 [core]
-{{ if eq .chezmoi.os "windows" }}
-	eol = lf
-    autocrlf = false
+{{- if .is.windows }}
+    autocrlf = true
     symlinks = true
-{{ end }}
+{{- end }}
+{{- if .is.laptop }}
+	excludesfile = /Users/{{- .chezmoi.username }}/.gitignore_global
+	autocrlf = input
+{{- end }}
 [alias]
 	a = add
 	aa = add -A
@@ -47,3 +52,10 @@
     defaultBranch = master
 [fetch]
     prune = true
+
+{{- if .is.laptop }}
+[http]
+	proxy = http://127.0.0.1:1082
+[https]
+    proxy = http://127.0.0.1:1082
+{{- end }}

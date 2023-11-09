@@ -38,11 +38,20 @@
 [alias]
 	a = add
 	aa = add -A
+  b = branch
 	c = commit -S --date=now
 	ca = commit --amend --date=now -S
 	lg = log --graph --oneline --decorate
+  rb = rebase
+  rba = rebase --abort
+  rbc = rebase --continue
+  rss = reset --soft
+  rsh = reset --hard
+  s = status --short --branch
 	subs = submodule update --recursive --init
 	ps = push
+  pl = pull
+  plr = pull --rebase
   aac = !git add -A && git commit
 [pull]
 	rebase = true

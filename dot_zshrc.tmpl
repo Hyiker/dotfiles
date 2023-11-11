@@ -63,3 +63,6 @@ alias l='ls -CF'
 alias ll='ls -lFh'
 alias la='ls -laFh'
 alias l.='ls -d .* -lFh'
+{{- if eq .chezmoi.osRelease.id "debian" }}
+alias apt-sid='sudo apt -t sid'
+{{ end }}

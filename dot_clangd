@@ -1,0 +1,28 @@
+CompileFlags:
+  Remove:
+  - '-std=c++23'
+  Add:
+  - '-std=c++2b'
+Diagnostics:
+  ClangTidy:
+    Add:
+      [
+        performance-*,
+        bugprone-*,
+        portability-*,
+        modernize-*,
+        readability-*,
+        # cppcoreguidelines-*,
+      ]
+    Remove:
+      [
+        modernize-use-trailing-return-type,
+        bugprone-unhandled-exception-at-new
+      ]
+  UnusedIncludes: Strict
+InlayHints:
+  # BlockEnd: No
+  Designators: Yes
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes

@@ -17,7 +17,8 @@ Diagnostics:
     Remove:
       [
         modernize-use-trailing-return-type,
-        bugprone-unhandled-exception-at-new
+        bugprone-unhandled-exception-at-new,
+        readability-identifier-length
       ]
   UnusedIncludes: Strict
 InlayHints:

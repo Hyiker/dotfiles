@@ -39,3 +39,4 @@ function which {
         $c
     }
 }
+function server { python -m http.server $args }

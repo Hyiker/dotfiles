@@ -1,72 +1,79 @@
 [credential "https://e.coding.net"]
-	provider = generic
+  provider = generic
 [user]
-	email = {{ .git.email }}
-	name = {{ .git.name }}
-	signingkey = {{ .gpg.main }}
+  email = {{ .git.email }}
+  name = {{ .git.name }}
+  signingkey = {{ .gpg.main }}
 [credential "https://git.byr.moe"]
-	provider = generic
+  provider = generic
 [credential "https://git.byr.ink"]
-	provider = generic
+  provider = generic
 [commit]
-    verbose = true
-	gpgsign = true
+  verbose = true
+  gpgsign = true
 {{- if .is.windows }}
 [gpg]
-	program = C:\\Program Files (x86)\\GnuPG\\bin\\gpg.exe
+  program = C:\\Program Files (x86)\\GnuPG\\bin\\gpg.exe
 {{- end }}
 {{- if .is.wsl }}
 [gpg]
-	program = /usr/bin/gpg
+  program = /usr/bin/gpg
 [credential]
-	helper = /usr/local/bin/git-credential-manager
-	credentialStore = gpg
+  helper = /usr/local/bin/git-credential-manager
+  credentialStore = gpg
 {{- end }}
 {{- if .is.macos }}
 [credential]
-	helper = osxkeychain
+  helper = osxkeychain
 {{- end }}
 [core]
 {{- if .is.windows }}
-    autocrlf = true
-    symlinks = true
+  autocrlf = true
+  symlinks = true
 {{- end }}
 {{- if .is.laptop }}
-	excludesfile = /Users/{{- .chezmoi.username }}/.gitignore_global
-	autocrlf = input
+  excludesfile = /Users/{{- .chezmoi.username }}/.gitignore_global
+  autocrlf = input
 {{- end }}
 [alias]
-	a = add
-	aa = add -A
+  a = add
+  aa = add -A
   b = branch
   rnb = branch -m
-	c = commit -S --date=now
-	ca = commit --amend --date=now -S
-	lg = log --graph --oneline --decorate
+  c = commit -S --date=now
+  ca = commit --amend --date=now -S
+  ctemp = commit -S --date=now -m "Temporary commit"
+  lg = log --graph --oneline --decorate
   rb = rebase
   rba = rebase --abort
   rbc = rebase --continue
   rss = reset --soft
   rsh = reset --hard
   s = status --short --branch
-	subs = submodule update --recursive --init
-	ps = push
+  subs = submodule update --recursive --init
+  ps = push
+  pf = push --force-with-lease
   pl = pull
   plr = pull --rebase
   aac = !git add -A && git commit
 [pull]
-	rebase = true
+  rebase = true
 [push]
-	default = current
-    autoSetupRemote = true
+  default = current
+  autoSetupRemote = true
 [init]
-    defaultBranch = master
+  defaultBranch = master
 [fetch]
-    prune = true
-
+  prune = true
+[merge]
+  ff = only
 {{- if .is.laptop }}
 [http]
-	proxy = http://127.0.0.1:1082
+  proxy = http://127.0.0.1:1082
 [https]
-    proxy = http://127.0.0.1:1082
+  proxy = http://127.0.0.1:1082
 {{- end }}
+[color]
+  ui = auto
+[rebase]
+  autosquash = true

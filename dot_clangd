@@ -1,12 +1,11 @@
 CompileFlags:
   Remove:
-  - '-std=c++23'
+    - "-std=c++23"
   Add:
-  - '-std=c++2b'
+    - "-std=c++2b"
 Diagnostics:
   ClangTidy:
-    Add:
-      [
+    Add: [
         performance-*,
         bugprone-*,
         portability-*,
@@ -18,7 +17,8 @@ Diagnostics:
       [
         modernize-use-trailing-return-type,
         bugprone-unhandled-exception-at-new,
-        readability-identifier-length
+        readability-identifier-length,
+        readability-suspicious-call-argument,
       ]
   UnusedIncludes: Strict
 InlayHints:

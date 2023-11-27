@@ -22,8 +22,9 @@ setopt hist_ignore_dups
 setopt hist_expire_dups_first
 
 plugins=(
-  zsh-autosuggestions
   git
+  ssh-agent
+  zsh-autosuggestions
   zsh-syntax-highlighting
 {{- if .is.laptop }}
   conda-zsh-completion
@@ -42,7 +43,13 @@ export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 {{- if not .is.server }}
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+zstyle :omz:plugins:ssh-agent quiet yes
+zstyle :omz:plugins:ssh-agent lazy yes
 {{ end }}
+{{- if .is.macos }}
+zstyle :omz:plugins:ssh-agent ssh-add-args --apple-load-keychain
+{{ end }}
+
 {{- if .is.laptop }}
 export https_proxy=http://127.0.0.1:1082 http_proxy=http://127.0.0.1:1082 all_proxy=http://127.0.0.1:1082
 {{ end }}

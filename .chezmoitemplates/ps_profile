@@ -19,7 +19,7 @@ Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 # $env:all_proxy="http://127.0.0.1:7890";
 
 # Aliases
-Set-Alias -Name p -Value "python3";
+Set-Alias -Name p -Value "python";
 Set-Alias -Name g -Value "git";
 Set-Alias -Name ff -Value "ffmpeg";
 Set-Alias -Name youtube-dl -Value "yt-dlp";

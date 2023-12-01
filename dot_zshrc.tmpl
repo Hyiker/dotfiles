@@ -70,6 +70,7 @@ alias l='ls -CF'
 alias ll='ls -lFh'
 alias la='ls -laFh'
 alias l.='ls -d .* -lFh'
+alias abs='realpath'
 {{- if eq .chezmoi.os "linux" }}
 {{- if eq .chezmoi.osRelease.id "debian" }}
 alias apt-sid='sudo apt -t sid'

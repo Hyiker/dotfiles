@@ -77,3 +77,9 @@ alias abs='realpath'
 alias apt-sid='sudo apt -t sid'
 {{ end }}
 {{ end }}
+
+{{- if .is.wsl }}
+# >>> xmake >>>
+test -f "/home/carbene/.xmake/profile" && source "/home/carbene/.xmake/profile"
+# <<< xmake <<<
+{{ end }}

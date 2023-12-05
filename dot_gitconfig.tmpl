@@ -27,6 +27,7 @@
   helper = osxkeychain
 {{- end }}
 [core]
+excludesfile = {{ .chezmoi.homeDir }}/.gitignore
 {{- if .is.windows }}
   autocrlf = true
   symlinks = true

@@ -1,6 +1,6 @@
 .secret*
-.vscode
-.idea
+.vscode/
+.idea/
 .DS_Store
 .chezmoidata.*
 !*.gpg

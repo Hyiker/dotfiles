@@ -24,7 +24,9 @@ setopt hist_expire_dups_first
 plugins=(
   docker
   git
+{{- if not .is.wsl }}
   ssh-agent
+{{- end }}
   zsh-autosuggestions
   zsh-syntax-highlighting
 {{- if .is.laptop }}

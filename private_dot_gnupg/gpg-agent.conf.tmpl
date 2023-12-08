@@ -3,3 +3,6 @@ max-cache-ttl 34560000
 {{- if .is.wsl }}
 pinentry-program "/mnt/c/Program Files (x86)/Gpg4win/bin/pinentry.exe"
 {{- end }}
+{{- if .is.macos }}
+pinentry-program /opt/homebrew/bin/pinentry-mac
+{{- end }}

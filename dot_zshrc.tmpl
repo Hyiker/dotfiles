@@ -84,4 +84,6 @@ alias apt-sid='sudo apt -t sid'
 # >>> xmake >>>
 test -f "/home/carbene/.xmake/profile" && source "/home/carbene/.xmake/profile"
 # <<< xmake <<<
+
+eval $(ssh-agent -s) > /dev/null
 {{ end }}

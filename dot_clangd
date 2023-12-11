@@ -19,7 +19,8 @@ Diagnostics:
         bugprone-unhandled-exception-at-new,
         readability-identifier-length,
         readability-suspicious-call-argument,
-        readability-magic-numbers
+        readability-magic-numbers,
+        readability-uppercase-literal-suffix,
       ]
   UnusedIncludes: Strict
 InlayHints:

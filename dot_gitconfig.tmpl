@@ -68,11 +68,11 @@ excludesfile = {{ .chezmoi.homeDir }}/.gitignore
   prune = true
 [merge]
   ff = only
-{{- if .is.laptop }}
+{{- if not .is.server }}
 [http]
-  proxy = http://127.0.0.1:1082
+  proxy = http://127.0.0.1:{{- .proxy.port }}
 [https]
-  proxy = http://127.0.0.1:1082
+  proxy = http://127.0.0.1:{{- .proxy.port }}
 {{- end }}
 [color]
   ui = auto

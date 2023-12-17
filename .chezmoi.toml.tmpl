@@ -14,6 +14,8 @@
     laptop = {{ $is_laptop }}
     server = {{ $is_server }}
     root = {{ eq .chezmoi.username "root" }}
+[data.proxy]
+    port = {{ if $is_macos }}1082{{ else }}7890{{ end }}
 [data.git]
     name = "Carbene Hu"
     email = "hyikerhu0212@gmail.com"

@@ -69,10 +69,12 @@ excludesfile = {{ .chezmoi.homeDir }}/.gitignore
 [merge]
   ff = only
 {{- if not .is.server }}
+{{- if not .is.wsl }}
 [http]
   proxy = http://127.0.0.1:{{- .proxy.port }}
 [https]
   proxy = http://127.0.0.1:{{- .proxy.port }}
+{{- end }}
 {{- end }}
 [color]
   ui = auto

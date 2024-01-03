@@ -21,7 +21,8 @@ Diagnostics:
         readability-suspicious-call-argument,
         readability-magic-numbers,
         readability-uppercase-literal-suffix,
-        bugprone-easily-swappable-parameters
+        readability-implicit-bool-conversion,
+        bugprone-easily-swappable-parameters,
       ]
   UnusedIncludes: Strict
 InlayHints:

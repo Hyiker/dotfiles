@@ -23,6 +23,8 @@ Diagnostics:
         readability-uppercase-literal-suffix,
         readability-implicit-bool-conversion,
         bugprone-easily-swappable-parameters,
+        readability-isolate-declaration,
+        modernize-return-braced-init-list,
       ]
   UnusedIncludes: Strict
 InlayHints:

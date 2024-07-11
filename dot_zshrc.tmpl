@@ -12,9 +12,10 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 ZSH_THEME="lukerandall"
 {{ end }}
 
+{{- if not .is.server }}
 zstyle ':omz:update' mode reminder
 zstyle ':omz:update' frequency 7
-
+{{ end }}
 
 # Don't save failed commands
 zshaddhistory() { whence ${${(z)1}[1]} >| /dev/null || return 1 }

@@ -11,12 +11,12 @@ Set-PSReadlineKeyHandler -Key Tab -Function Complete
 Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
 Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 
-$env:HTTP_PROXY="http://127.0.0.1:7890";
-$env:HTTPS_PROXY="http://127.0.0.1:7890";
-$env:ALL_PROXY="http://127.0.0.1:7890";
-$env:http_proxy="http://127.0.0.1:7890";
-$env:https_proxy="http://127.0.0.1:7890";
-$env:all_proxy="http://127.0.0.1:7890";
+$env:HTTP_PROXY="http://127.0.0.1:{{- .proxyPort }}";
+$env:HTTPS_PROXY="http://127.0.0.1:{{- .proxyPort }}";
+$env:ALL_PROXY="http://127.0.0.1:{{- .proxyPort }}";
+$env:http_proxy="http://127.0.0.1:{{- .proxyPort }}";
+$env:https_proxy="http://127.0.0.1:{{- .proxyPort }}";
+$env:all_proxy="http://127.0.0.1:{{- .proxyPort }}";
 
 
 # Aliases

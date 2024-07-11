@@ -55,7 +55,7 @@ zstyle :omz:plugins:ssh-agent ssh-add-args --apple-load-keychain
 {{ end }}
 
 {{- if .is.laptop }}
-export https_proxy=http://127.0.0.1:1082 http_proxy=http://127.0.0.1:1082 all_proxy=http://127.0.0.1:1082
+export https_proxy=http://127.0.0.1:{{- .proxy.port }} http_proxy=http://127.0.0.1:{{- .proxy.port }} all_proxy=http://127.0.0.1:{{- .proxy.port }}
 {{ end }}
 
 {{- if .is.macos }}
@@ -83,7 +83,7 @@ alias apt-sid='sudo apt -t sid'
 
 {{- if .is.wsl }}
 # >>> xmake >>>
-test -f "/home/carbene/.xmake/profile" && source "/home/carbene/.xmake/profile"
+test -f "{{- .chezmoi.homeDir }}/.xmake/profile" && source "{{- .chezmoi.homeDir }}/.xmake/profile"
 # <<< xmake <<<
 
 eval $(ssh-agent -s) > /dev/null

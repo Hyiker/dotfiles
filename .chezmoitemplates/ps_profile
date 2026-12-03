@@ -1,15 +1,33 @@
 {{- $is_core := eq .ps "core" -}}
 
 {{- if $is_core }}
-oh-my-posh init pwsh --config "{{ .homeDir }}\lambdageneration.omp.json" | Invoke-Expression
-Import-Module posh-git
-
+$ompCmd = Get-Command oh-my-posh -ErrorAction SilentlyContinue
+if ($ompCmd) {
+    $ompConfig = "{{ .homeDir }}\lambdageneration.omp.json"
+    $ompCacheDir = Join-Path $env:LOCALAPPDATA "oh-my-posh"
+    $ompCache = Join-Path $ompCacheDir "init-pwsh.ps1"
+    $needsRebuild = -not (Test-Path $ompCache)
+    if (-not $needsRebuild) {
+        $cacheTime = (Get-Item $ompCache).LastWriteTimeUtc
+        if ((Test-Path $ompConfig) -and (Get-Item $ompConfig).LastWriteTimeUtc -gt $cacheTime) { $needsRebuild = $true }
+        elseif ((Get-Item $ompCmd.Source).LastWriteTimeUtc -gt $cacheTime) { $needsRebuild = $true }
+    }
+    if ($needsRebuild) {
+        New-Item -ItemType Directory -Force -Path $ompCacheDir | Out-Null
+        & $ompCmd.Source init pwsh --config $ompConfig --print | Out-File -FilePath $ompCache -Encoding utf8
+    }
+    . $ompCache
+}
 {{- end }}
 
-Set-PSReadLineOption -PredictionSource History
-Set-PSReadlineKeyHandler -Key Tab -Function Complete
-Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+if (-not [Console]::IsOutputRedirected) {
+    {{- if $is_core }}
+    Set-PSReadLineOption -PredictionSource History
+    {{- end }}
+    Set-PSReadLineKeyHandler -Key Tab -Function Complete
+    Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+    Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+}
 
 $env:HTTP_PROXY="http://127.0.0.1:{{- .proxyPort }}";
 $env:HTTPS_PROXY="http://127.0.0.1:{{- .proxyPort }}";
@@ -41,3 +59,15 @@ function which {
     }
 }
 function server { python -m http.server $args }
+
+if (Test-Path "$HOME\miniconda3\shell\condabin\Conda.psm1") {
+    function global:conda {
+        Remove-Item Function:\conda -ErrorAction SilentlyContinue
+        $Env:CONDA_EXE = "$HOME\miniconda3\Scripts\conda.exe"
+        Remove-Item Env:_CE_M, Env:_CE_CONDA -ErrorAction SilentlyContinue
+        $Env:_CONDA_ROOT = "$HOME\miniconda3"
+        $Env:_CONDA_EXE = "$HOME\miniconda3\Scripts\conda.exe"
+        Import-Module "$Env:_CONDA_ROOT\shell\condabin\Conda.psm1" -ArgumentList @{ ChangePs1 = $true } -Global
+        conda @args
+    }
+}

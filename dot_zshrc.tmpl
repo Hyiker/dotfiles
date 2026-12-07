@@ -54,7 +54,7 @@ zstyle :omz:plugins:ssh-agent lazy yes
 zstyle :omz:plugins:ssh-agent ssh-add-args --apple-load-keychain
 {{ end }}
 
-{{- if .is.laptop }}
+{{- if and .is.server (not .is.wsl) }}
 export https_proxy=http://127.0.0.1:{{- .proxy.port }} http_proxy=http://127.0.0.1:{{- .proxy.port }} all_proxy=http://127.0.0.1:{{- .proxy.port }}
 {{ end }}
 

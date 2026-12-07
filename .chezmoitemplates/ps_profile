@@ -28,6 +28,7 @@ if (-not [Console]::IsOutputRedirected) {
     Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
     Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 }
+{{- if .isServer }}
 
 $env:HTTP_PROXY="http://127.0.0.1:{{- .proxyPort }}";
 $env:HTTPS_PROXY="http://127.0.0.1:{{- .proxyPort }}";
@@ -35,7 +36,7 @@ $env:ALL_PROXY="http://127.0.0.1:{{- .proxyPort }}";
 $env:http_proxy="http://127.0.0.1:{{- .proxyPort }}";
 $env:https_proxy="http://127.0.0.1:{{- .proxyPort }}";
 $env:all_proxy="http://127.0.0.1:{{- .proxyPort }}";
-
+{{- end }}
 
 # Aliases
 Set-Alias -Name p -Value "python";
@@ -47,7 +48,7 @@ function la { Get-ChildItem -Force $args }
 function ll { Get-ChildItem $args }
 function rm-rf { Remove-Item -Recurse -Force $args }
 function czm { chezmoi $args }
-function czm-pull { chezmoi git pull -- --autostash --rebase && chezmoi diff }
+function czm-pull { chezmoi git pull -- --autostash --rebase; if ($LASTEXITCODE -eq 0) { chezmoi diff } }
 function which {
     $c = Get-Command $args
     if ($c.CommandType -eq "Application") {
